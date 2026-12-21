@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#111;font-family:Arial,sans-serif;padding-bottom:100px}
+body{margin:0;background:#fff;color:#111;font-family:Arial,sans-serif;padding-bottom:115px}
 .wrap{width:92%;max-width:1200px;margin:auto}
 header{position:sticky;top:0;background:#ffffffed;border-bottom:1px solid #eee;z-index:10}
 nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -22,288 +22,214 @@ a{color:inherit;text-decoration:none}
 .hero h1 span{color:#b38a32}
 .hero p{color:#666;max-width:600px;line-height:1.7}
 .eyebrow{color:#b38a32;letter-spacing:3px;font-size:11px;font-weight:bold}
-.btn{background:#111;color:white;border:0;border-radius:7px;padding:11px 16px;cursor:pointer;font-weight:bold}
+.btn{background:#111;color:#fff;border:0;border-radius:7px;padding:10px 14px;cursor:pointer;font-weight:bold;font-size:12px;display:inline-block}
 .btn:hover{background:#b38a32}
+.btn.alt{background:#fff;color:#111;border:1px solid #ccc}
+.btn.alt:hover{border-color:#111;background:#f5f5f5}
 section{padding:40px 0}
 h2{font-size:27px;margin:8px 0}
 .muted{color:#777;font-size:13px}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-input,select{padding:12px;border:1px solid #ddd;border-radius:8px;background:white;color:#111;font:inherit}
+input,select{padding:12px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#111;font:inherit}
 input{flex:1;min-width:170px}
 .categories{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
-.chip{border:1px solid #ddd;background:white;padding:9px 15px;border-radius:30px;cursor:pointer}
-.chip.active{background:#111;color:white;border-color:#111}
+.chip{border:1px solid #ddd;background:#fff;color:#111;padding:9px 15px;border-radius:30px;cursor:pointer}
+.chip.active{background:#111;color:#fff;border-color:#111}
+.yt-stage{display:none;margin:20px 0;border:1px solid #ddd;border-radius:12px;padding:12px;background:#fff}
+.yt-stage.show{display:block}
+.yt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.yt-frame-wrap{position:relative;width:100%;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#000}
+.yt-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.track{border:1px solid #eee;border-radius:12px;padding:12px;min-width:0}
+.track{border:1px solid #eee;border-radius:12px;padding:12px;min-width:0;display:flex;flex-direction:column;background:#fff}
+.track.active{border-color:#b38a32;box-shadow:0 0 0 1px #b38a32}
 .cover{width:100%;aspect-ratio:1;object-fit:cover;background:#eee;border-radius:8px}
 .track h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:10px 0 4px}
-.track p{font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track .btn{font-size:12px}
+.track p{font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 10px}
+.card-actions{display:flex;gap:6px;margin-top:auto}
+.card-actions .btn{flex:1;padding:9px 8px;text-align:center}
 .notice{background:#f6f6f6;padding:14px;border-radius:8px;color:#555;font-size:13px;line-height:1.6}
-.player{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:11px 0;z-index:20}
-.player-inner{display:flex;align-items:center;gap:12px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:10px 0;z-index:20}
+.player-inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .disc{width:45px;height:45px;background:#eee;border-radius:8px;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
 .disc img{width:100%;height:100%;object-fit:cover}
-.player-meta{flex:1;min-width:0}
-.player-meta strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-meta small{color:#777}
-audio{width:38%;max-width:300px}
+.player-meta{flex:1;min-width:140px}
+.player-meta strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.player-meta small{color:#777;font-size:12px}
+.transport{display:flex;gap:6px;align-items:center}
+.transport .btn{padding:8px 11px}
+audio{width:28%;max-width:260px;height:36px}
 footer{padding:25px 0;border-top:1px solid #eee;color:#777;font-size:12px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:580px){
- nav{height:auto;min-height:65px;flex-wrap:wrap;padding:12px 0}
- .links{gap:12px;font-size:12px}
- .hero{padding:50px 0}
- audio{width:42%}
+  nav{height:auto;min-height:65px;flex-wrap:wrap;padding:12px 0}
+  .links{gap:12px;font-size:12px}
+  .hero{padding:50px 0}
+  audio{width:100%;max-width:none}
 }
 @media(max-width:360px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="wrap">
-<nav>
-<a href="#" class="logo">LUCIFER <span>WORLD.</span></a>
-<div class="links">
-<a href="#trending">Trending</a>
-<a href="#discover">Discover</a>
-<a href="#upload">My Music</a>
-<a href="#about">About</a>
-</div>
-</nav>
-</div>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo">LUCIFER <span>WORLD.</span></a>
+      <div class="links">
+        <a href="#trending">Trending</a>
+        <a href="#discover">Discover</a>
+        <a href="#upload">My Music</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </div>
 </header>
 
 <main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">YOUR SOUND • YOUR WORLD</div>
+      <h1>Feel Every <span>Beat.</span></h1>
+      <p>Discover your favourite music. Hindi, Punjabi, English, Bhojpuri, Romantic, Sad, Lofi and more.</p>
+      <a href="#discover" class="btn">Explore Music ↓</a>
+    </div>
+  </div>
 
-<div class="hero">
-<div class="wrap">
-<div class="eyebrow">YOUR SOUND • YOUR WORLD</div>
-<h1>Feel Every <span>Beat.</span></h1>
-<p>Discover your favourite music. Hindi, Punjabi, English, Bhojpuri, Romantic, Sad, Lofi and more.</p>
-<a href="#discover" class="btn">Explore Music ↓</a>
-</div>
-</div>
+  <section id="trending">
+    <div class="wrap">
+      <div class="eyebrow">POPULAR MUSIC</div>
+      <h2>Trending &amp; Latest</h2>
+      <p class="muted" id="status">Loading music...</p>
 
-<section id="trending">
-<div class="wrap">
-<div class="eyebrow">POPULAR MUSIC</div>
-<h2>Trending & Latest</h2>
-<p class="muted" id="status">Loading music...</p>
-<div class="grid" id="trendingGrid"></div>
-</div>
-</section>
+      <div class="yt-stage" id="ytStage">
+        <div class="yt-head">
+          <strong id="ytTitle">Full Song Player (YouTube)</strong>
+          <button type="button" class="btn alt" id="closeYtBtn">Hide Video</button>
+        </div>
+        <div class="yt-frame-wrap">
+          <iframe
+            id="ytFrame"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="YouTube Full Song Player">
+          </iframe>
+        </div>
+        <p class="muted" style="margin:8px 0 0">
+          Full song plays when the video is available and embedding is allowed on YouTube. If blocked, click Preview or upload your MP3 below.
+        </p>
+      </div>
 
-<section id="discover">
-<div class="wrap">
-<div class="eyebrow">EXPLORE MUSIC</div>
-<h2>Discover Songs</h2>
-<p class="muted">Find your favourite songs and artists.</p>
+      <div class="grid" id="trendingGrid"></div>
+    </div>
+  </section>
 
-<div class="controls">
-<input id="search" placeholder="Search songs or artists...">
-<button class="btn" id="searchBtn">Search</button>
-<select id="sort">
-<option value="featured">Featured</option>
-<option value="az">Name A-Z</option>
-</select>
-</div>
+  <section id="discover">
+    <div class="wrap">
+      <div class="eyebrow">EXPLORE MUSIC</div>
+      <h2>Discover Songs</h2>
+      <p class="muted">Play full songs via YouTube embed, 30s previews, or your own uploaded MP3 files.</p>
 
-<div class="categories">
-<button class="chip active" data-cat="All" data-q="top hits india">All</button>
-<button class="chip" data-cat="Hindi" data-q="hindi bollywood hits">Hindi</button>
-<button class="chip" data-cat="Punjabi" data-q="punjabi hits">Punjabi</button>
-<button class="chip" data-cat="English" data-q="english pop hits">English</button>
-<button class="chip" data-cat="Bhojpuri" data-q="bhojpuri songs">Bhojpuri</button>
-<button class="chip" data-cat="Romantic" data-q="bollywood romantic songs">Romantic</button>
-<button class="chip" data-cat="Sad" data-q="hindi sad songs">Sad</button>
-<button class="chip" data-cat="Lofi" data-q="lofi music">Lofi</button>
-<button class="chip" data-cat="Instrumental" data-q="instrumental music">Instrumental</button>
-<button class="chip" data-cat="Devotional" data-q="hindi bhajan">Devotional</button>
-</div>
+      <div class="controls">
+        <input id="search" type="text" placeholder="Search songs or artists...">
+        <button type="button" class="btn" id="searchBtn">Search</button>
+        <select id="sort" aria-label="Sort songs">
+          <option value="featured">Featured</option>
+          <option value="az">Name A-Z</option>
+        </select>
+      </div>
 
-<div class="grid" id="grid"></div>
-<p id="empty" class="muted" hidden>No songs found. Try another search.</p>
+      <div class="categories">
+        <button type="button" class="chip active" data-cat="All" data-q="top hits india">All</button>
+        <button type="button" class="chip" data-cat="Hindi" data-q="hindi bollywood hits">Hindi</button>
+        <button type="button" class="chip" data-cat="Punjabi" data-q="punjabi hits">Punjabi</button>
+        <button type="button" class="chip" data-cat="English" data-q="english pop hits">English</button>
+        <button type="button" class="chip" data-cat="Bhojpuri" data-q="bhojpuri songs">Bhojpuri</button>
+        <button type="button" class="chip" data-cat="Romantic" data-q="bollywood romantic songs">Romantic</button>
+        <button type="button" class="chip" data-cat="Sad" data-q="hindi sad songs">Sad</button>
+        <button type="button" class="chip" data-cat="Lofi" data-q="lofi music">Lofi</button>
+        <button type="button" class="chip" data-cat="Instrumental" data-q="instrumental music">Instrumental</button>
+        <button type="button" class="chip" data-cat="Devotional" data-q="hindi bhajan">Devotional</button>
+      </div>
 
-<p class="notice">Song previews are loaded from the iTunes Search API. Full songs require licensed audio or your own music files.</p>
-</div>
-</section>
+      <div class="grid" id="grid"></div>
+      <p id="empty" class="muted" hidden>No songs found. Try another search.</p>
 
-<section id="upload">
-<div class="wrap">
-<div class="eyebrow">PERSONAL MUSIC</div>
-<h2>My Music</h2>
-<div class="notice">
-Choose your own MP3 or audio files.
-<br><br>
-<input type="file" id="audioFile" accept="audio/*">
-</div>
-</div>
-</section>
+      <p class="notice">
+        Full playback uses YouTube embeds (when embedding is enabled by the uploader) or your own MP3 files in My Music. Song details and 30s previews come from the iTunes Search API.
+      </p>
+    </div>
+  </section>
 
-<section id="about">
-<div class="wrap">
-<div class="eyebrow">ABOUT US</div>
-<h2>Lucifer World Music</h2>
-<p class="muted">One World. Every Mood. Every Beat.</p>
-</div>
-</section>
+  <section id="upload">
+    <div class="wrap">
+      <div class="eyebrow">PERSONAL MUSIC</div>
+      <h2>My Music</h2>
+      <div class="notice">
+        Choose one or more MP3 or audio files for full-length playback.
+        <br><br>
+        <input type="file" id="audioFile" accept="audio/*" multiple>
+      </div>
+      <div class="grid" id="localGrid" style="margin-top:15px"></div>
+    </div>
+  </section>
 
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">ABOUT US</div>
+      <h2>Lucifer World Music</h2>
+      <p class="muted">One World. Every Mood. Every Beat.</p>
+    </div>
+  </section>
 </main>
 
 <div class="player">
-<div class="wrap player-inner">
-<div class="disc" id="disc">♫</div>
-<div class="player-meta">
-<strong id="now">Nothing Playing</strong>
-<small id="sub">Welcome to Lucifer World</small>
-</div>
-<audio id="audio" controls preload="none"></audio>
-</div>
+  <div class="wrap player-inner">
+    <div class="disc" id="disc">♫</div>
+    <div class="player-meta">
+      <strong id="now">Nothing Playing</strong>
+      <small id="sub">Welcome to Lucifer World</small>
+    </div>
+    <div class="transport">
+      <button type="button" class="btn alt" id="prevBtn" aria-label="Previous">⏮</button>
+      <button type="button" class="btn" id="playPauseBtn" aria-label="Play or Pause">▶</button>
+      <button type="button" class="btn alt" id="nextBtn" aria-label="Next">⏭</button>
+    </div>
+    <audio id="audio" controls preload="none"></audio>
+  </div>
 </div>
 
 <footer>
-<div class="wrap">
-<strong class="logo">LUCIFER <span>WORLD.</span></strong>
-<p>© <span id="year"></span> Lucifer World Music. All rights reserved.</p>
-</div>
+  <div class="wrap">
+    <strong class="logo">LUCIFER <span>WORLD.</span></strong>
+    <p>© <span id="year"></span> Lucifer World Music. All rights reserved.</p>
+  </div>
 </footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const audio=$("audio");
-let tracks=[];
-let objectURL=null;
-let requestNumber=0;
+const $ = (id) => document.getElementById(id);
+const audio = $("audio");
+const ytStage = $("ytStage");
+const ytFrame = $("ytFrame");
 
-function playTrack(t){
-if(!t.previewUrl)return;
-audio.src=t.previewUrl;
-audio.play().catch(()=>{});
-$("now").textContent=t.name;
-$("sub").textContent=t.artist+" • Preview";
-$("disc").replaceChildren();
-if(t.artwork){
-const img=document.createElement("img");
-img.src=t.artwork;
-$("disc").appendChild(img);
-}else $("disc").textContent="♫";
+let tracks = [];
+let localTracks = [];
+let activeSource = "catalog";
+let currentIndex = -1;
+let playMode = "none";
+let requestNumber = 0;
+
+function setArtwork(url) {
+  $("disc").replaceChildren();
+  if (url) {
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "";
+    $("disc").appendChild(img);
+  } else {
+    $("disc").textContent = "♫";
+  }
 }
 
-function makeCard(t){
-const card=document.createElement("article");
-card.className="track";
 
-const img=document.createElement("img");
-img.className="cover";
-img.src=t.artwork;
-img.alt=t.name;
-img.loading="lazy";
-
-const title=document.createElement("h3");
-title.textContent=t.name;
-
-const info=document.createElement("p");
-info.textContent=t.artist+" • "+t.cat;
-
-const btn=document.createElement("button");
-btn.className="btn";
-btn.textContent="▶ Play";
-btn.onclick=()=>playTrack(t);
-
-card.append(img,title,info,btn);
-return card;
-}
-
-function render(){
-const list=[...tracks];
-if($("sort").value==="az"){
-list.sort((a,b)=>a.name.localeCompare(b.name));
-}
-
-$("grid").replaceChildren();
-$("trendingGrid").replaceChildren();
-
-list.forEach(t=>$("grid").appendChild(makeCard(t)));
-list.slice(0,4).forEach(t=>$("trendingGrid").appendChild(makeCard(t)));
-
-$("empty").hidden=list.length>0;
-}
-
-async function loadSongs(query,category){
-const thisRequest=++requestNumber;
-$("status").textContent="Searching music...";
-
-try{
-const url="https://itunes.apple.com/search?media=music&entity=song&limit=20&term="+encodeURIComponent(query);
-const response=await fetch(url);
-if(!response.ok)throw Error("Network error");
-
-const data=await response.json();
-if(thisRequest!==requestNumber)return;
-
-tracks=(data.results||[])
-.filter(x=>x.trackName&&x.previewUrl)
-.map(x=>({
-name:x.trackName,
-artist:x.artistName||"Unknown Artist",
-artwork:(x.artworkUrl100||"").replace("100x100","400x400"),
-previewUrl:x.previewUrl,
-cat:category
-}));
-
-render();
-$("status").textContent=tracks.length+" music previews loaded.";
-
-}catch(error){
-if(thisRequest!==requestNumber)return;
-tracks=[];
-render();
-$("status").textContent="Music could not load. Check your internet and try again.";
-}
-}
-
-document.querySelectorAll(".chip").forEach(btn=>{
-btn.addEventListener("click",()=>{
-document.querySelectorAll(".chip").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-loadSongs(btn.dataset.q,btn.dataset.cat);
-});
-});
-
-function searchSongs(){
-const query=$("search").value.trim();
-loadSongs(query||"top hits india","Search");
-}
-
-$("searchBtn").onclick=searchSongs;
-
-$("search").addEventListener("keydown",e=>{
-if(e.key==="Enter")searchSongs();
-});
-
-$("sort").onchange=render;
-
-$("audioFile").addEventListener("change",e=>{
-const file=e.target.files[0];
-if(!file)return;
-
-if(objectURL)URL.revokeObjectURL(objectURL);
-
-objectURL=URL.createObjectURL(file);
-audio.src=objectURL;
-$("now").textContent=file.name;
-$("sub").textContent="Your personal music • Local file";
-$("disc").textContent="♫";
-audio.play().catch(()=>{});
-});
-
-$("year").textContent=new Date().getFullYear();
-
-loadSongs("top hits india","All");
-</script>
-
-</body>
-</html>
