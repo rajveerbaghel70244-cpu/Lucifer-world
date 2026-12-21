@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Lucifer World Music</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#111;font-family:Arial,sans-serif;padding-bottom:120px}
+.wrap{width:92%;max-width:1200px;margin:auto}
+header{position:sticky;top:0;background:#ffffffed;border-bottom:1px solid #eee;z-index:10}
+nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 0}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}
+.logo span{color:#b38a32}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px}
+a{color:inherit;text-decoration:none}
+.hero{padding:48px 0;background:linear-gradient(120deg,#fff,#f5f5f5)}
+.hero h1{font-size:clamp(34px,7vw,64px);margin:12px 0}
+.hero h1 span{color:#b38a32}
+.hero p{color:#666;max-width:600px;line-height:1.6}
+.eyebrow{color:#b38a32;letter-spacing:3px;font-size:11px;font-weight:bold}
+.btn{background:#111;color:#fff;border:0;border-radius:7px;padding:9px 13px;cursor:pointer;font-weight:bold;display:inline-block;font-size:13px}
+.btn:hover{background:#b38a32}
+.btn-light{background:#f2f2f2;color:#111}
+section{padding:34px 0}
+h2{font-size:24px;margin:8px 0}
+.muted{color:#777;font-size:13px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input,select{padding:11px 12px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#111;font:inherit}
+input{flex:1;min-width:150px}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{border:1px solid #ddd;background:#fff;padding:8px 14px;border-radius:30px;cursor:pointer;font-size:13px}
+.chip.active{background:#111;color:#fff;border-color:#111}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:850px){.grid{grid-template-columns:repeat(4,1fr);gap:15px}}
+.track{border:1px solid #eee;border-radius:12px;padding:10px;min-width:0}
+.cover{width:100%;aspect-ratio:1;object-fit:cover;background:#eee;border-radius:8px}
+.track h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0 4px}
+.track p{font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.actions .btn{font-size:11px;padding:7px 9px}
+.notice{background:#f6f6f6;padding:14px;border-radius:8px;color:#555;font-size:13px;line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:12px;width:100%;max-width:360px;padding:20px}
+.modal-box h3{margin:0 0 8px}
+.modal-box input{width:100%;margin:8px 0}
+.otp-note{background:#fff8e6;border:1px solid #f0d799;color:#5c450d;padding:8px 10px;border-radius:8px;font-size:12px;margin:8px 0}
+.player{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:10px 0;z-index:20}
+.player-inner{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.disc{width:42px;height:42px;background:#eee;border-radius:8px;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.disc img{width:100%;height:100%;object-fit:cover}
+.player-meta{flex:1;min-width:140px}
+.player-meta strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-meta small{color:#777;font-size:12px}
+audio{width:100%;height:36px}
+@media(min-width:700px){audio{width:290px}}
+footer{padding:25px 0;border-top:1px solid #eee;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<nav>
+<a href="#" class="logo">LUCIFER <span>WORLD.</span></a>
+<div class="links">
+<a href="#trending">Trending</a>
+<a href="#discover">Discover</a>
+<a href="#upload">My Music</a>
+<span id="userLabel" class="muted"></span>
+<button type="button" class="btn" id="authBtn">Login</button>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="hero">
+<div class="wrap">
+<div class="eyebrow">YOUR SOUND • YOUR WORLD</div>
+<h1>Feel Every <span>Beat.</span></h1>
+<p>Hindi, Punjabi, English, Bhojpuri, Romantic, Sad, Lofi music sunein, download karein, ya apni MP3 files full length mein chalayein.</p>
+<a href="#discover" class="btn">Explore Music</a>
+</div>
+</div>
+
+<section id="trending">
+<div class="wrap">
+<div class="eyebrow">POPULAR MUSIC</div>
+<h2>Trending &amp; Latest</h2>
+<p class="muted" id="status">Loading music...</p>
+<div class="grid" id="trendingGrid"></div>
+</div>
+</section>
+
+<section id="discover">
+<div class="wrap">
+<div class="eyebrow">EXPLORE MUSIC</div>
+<h2>Discover Songs</h2>
+<p class="muted">Play se gaana bajayein, Download se audio file save karein, aur Full se YouTube par poora gaana kholein.</p>
+
+<div class="controls">
+<input id="search" placeholder="Search songs or artists...">
+<button class="btn" id="searchBtn" type="button">Search</button>
+<select id="sort">
+<option value="featured">Featured</option>
+<option value="az">Name A-Z</option>
+</select>
+</div>
+
+<div class="categories">
+<button type="button" class="chip active" data-cat="All" data-q="top hits india">All</button>
+<button type="button" class="chip" data-cat="Hindi" data-q="hindi bollywood hits">Hindi</button>
+<button type="button" class="chip" data-cat="Punjabi" data-q="punjabi hits">Punjabi</button>
+<button type="button" class="chip" data-cat="English" data-q="english pop hits">English</button>
+<button type="button" class="chip" data-cat="Bhojpuri" data-q="bhojpuri songs">Bhojpuri</button>
+<button type="button" class="chip" data-cat="Romantic" data-q="bollywood romantic songs">Romantic</button>
+<button type="button" class="chip" data-cat="Sad" data-q="hindi sad songs">Sad</button>
+<button type="button" class="chip" data-cat="Lofi" data-q="lofi music">Lofi</button>
+<button type="button" class="chip" data-cat="Instrumental" data-q="instrumental music">Instrumental</button>
+<button type="button" class="chip" data-cat="Devotional" data-q="hindi bhajan">Devotional</button>
+</div>
+
+<div class="grid" id="grid"></div>
+<p id="empty" class="muted" hidden>No songs found. Try another search.</p>
+</div>
+</section>
+
+<section id="upload">
+<div class="wrap">
+<div class="eyebrow">FULL LENGTH MP3</div>
+<h2>My Music</h2>
+<div class="notice">
+Apne phone se MP3 ya audio files add karein (yeh full length bajti hain aur download bhi ho sakti hain):
+<br><br>
+<input type="file" id="audioFile" accept="audio/*" multiple>
+<div class="grid" id="localGrid" style="margin-top:14px"></div>
+</div>
+</div>
+</section>
+</main>
+
+<div class="modal" id="authModal">
+<div class="modal-box">
+<h3>Mobile Number Login</h3>
+<p class="muted" id="authMsg">10 digit mobile number daalein (Demo OTP mode).</p>
+<div id="phoneStep">
+<input type="tel" id="phoneInput" maxlength="10" placeholder="10 digit mobile number">
+<button type="button" class="btn" id="sendOtpBtn" style="width:100%">Send OTP</button>
+</div>
+<div id="otpStep" style="display:none">
+<div class="otp-note" id="demoOtpBox"></div>
+<input type="text" id="otpInput" maxlength="6" placeholder="6 digit OTP daalein">
+<button type="button" class="btn" id="verifyOtpBtn" style="width:100%">Verify &amp; Login</button>
+</div>
+<button type="button" class="btn btn-light" id="closeModalBtn" style="width:100%;margin-top:8px">Close</button>
+</div>
+</div>
+
+<div class="player">
+<div class="wrap player-inner">
+<div class="disc" id="disc">♫</div>
+<div class="player-meta">
+<strong id="now">Nothing Playing</strong>
+<small id="sub">Tap Play on any song</small>
+</div>
+<audio id="audio" controls playsinline preload="none"></audio>
+</div>
+</div>
+
+<footer>
+<div class="wrap">
+<strong class="logo">LUCIFER <span>WORLD.</span></strong>
+<p>© <span id="year"></span> Lucifer World Music. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+let tracks = [];
+let localTracks = [];
+let requestNumber = 0;
+let currentOtp = "";
+let pendingPhone = "";
+
+const API_BASE = "https:" + "//itunes.apple.com/search?media=music&entity=song&country=IN&limit=20&term=";
+const YT_BASE = "https:" + "//www.youtube.com/results?search_query=";
+
+function updateAuthUI() {
+  const savedPhone = localStorage.getItem("lwm_user");
+  if (savedPhone) {
+    $("userLabel").textContent = "+91 " + savedPhone;
+    $("authBtn").textContent = "Logout";
+  } else {
+    $("userLabel").textContent = "";
+    $("authBtn").textContent = "Login";
+  }
+}
+
+$("authBtn").addEventListener("click", () => {
+  const savedPhone = localStorage.getItem("lwm_user");
+  if (savedPhone) {
+    localStorage.removeItem("lwm_user");
+    updateAuthUI();
+    return;
+  }
+  $("phoneStep").style.display = "block";
+  $("otpStep").style.display = "none";
+  $("phoneInput").value = "";
+  $("otpInput").value = "";
+  $("authMsg").textContent = "10 digit mobile number daalein (Demo OTP mode).";
+  $("authModal").classList.add("open");
+});
+
+$("closeModalBtn").addEventListener("click", () => {
+  $("authModal").classList.remove("open");
+});
+
+$("sendOtpBtn").addEventListener("click", () => {
+  const phone = $("phoneInput").value.replace(/\D/g, "");
+  if (phone.length !== 10) {
+    $("authMsg").textContent = "Sahi 10 digit mobile number daalein.";
+    return;
+  }
+  pendingPhone = phone;
+  currentOtp = String(Math.floor(100000 + Math.random() * 900000));
+  $("demoOtpBox").textContent = "Demo OTP (real SMS ke liye backend API lagti hai): " + currentOtp;
+  $("phoneStep").style.display = "none";
+  $("otpStep").style.display = "block";
+  $("authMsg").textContent = "+91 " + phone + " par OTP ready hai.";
+});
+
+$("verifyOtpBtn").addEventListener("click", () => {
+  const entered = $("otpInput").value.trim();
+  if (entered !== currentOtp) {
+    $("authMsg").textContent = "Galat OTP. Upar dikhaya gaya 6 digit OTP daalein.";
+    return;
+  }
+  localStorage.setItem("lwm_user", pendingPhone);
+  $("authModal").classList.remove("open");
+  updateAuthUI();
+});
+
+function safeFileName(name) {
+  return name.replace(/[^a-z0-9\-_ ]/gi, "").trim() || "song";
+}
+
+async function downloadTrack(t) {
+  if (!t || !t.previewUrl) return;
+  const ext = t.local ? "" : ".m4a";
+  const fileName = safeFileName(t.name) + ext;
+  try {
+    const res = await fetch(t.previewUrl);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch (_) {
+    window.open(t.previewUrl, "_blank", "noopener");
+  }
+}
+
+function playTrack(t) {
+  if (!t || !t.previewUrl) return;
+  audio.pause();
+  audio.src = t.previewUrl;
+  audio.load();
+  $("now").textContent = t.name;
+  $("sub").textContent = t.artist + " • " + (t.local ? "Full MP3" : "Audio Preview");
+  $("disc").replaceChildren();
+  if (t.artwork) {
+    const img = document.createElement("img");
+    img.src = t.artwork;
+    $("disc").appendChild(img);
+  } else {
+    $("disc").textContent = "♫";
+  }
+  const p = audio.play();
+  if (p && p.catch) {
+    p.catch(() => {
+      $("sub").textContent = "Neeche Play (▶) button dabayein";
+    });
+  }
+}
+
+function makeCard(t) {
+  const card = document.createElement("article");
+  card.className = "track";
+
+  if (t.artwork) {
+    const img = document.createElement("img");
+    img.className = "cover";
+    img.src = t.artwork;
+    img.alt = t.name;
+    img.loading = "lazy";
+    card.appendChild(img);
+  }
+
+  const title = document.createElement("h3");
+  title.textContent = t.name;
+
+  const info = document.createElement("p");
+  info.textContent = t.artist + " • " + t.cat;
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const playBtn = document.createElement("button");
+  playBtn.type = "button";
+  playBtn.className = "btn";
+  playBtn.textContent = "▶ Play";
+  playBtn.addEventListener("click", () => playTrack(t));
+
+  const dlBtn = document.createElement("button");
+  dlBtn.type = "button";
+  dlBtn.className = "btn btn-light";
+  dlBtn.textContent = "Download";
+  dlBtn.addEventListener("click", () => downloadTrack(t));
+
+  actions.append(playBtn, dlBtn);
+
+  if (!t.local) {
+    const yt = document.createElement("a");
+    yt.className = "btn btn-light";
+    yt.textContent = "Full";
+    yt.target = "_blank";
+    yt.rel = "noopener";
+    yt.href = YT_BASE + encodeURIComponent(t.name + " " + t.artist);
+    actions.appendChild(yt);
+  }
+
+  card.append(title, info, actions);
+  return card;
+}
+
+function render() {
+  const list = [...tracks];
+  if ($("sort").value === "az") {
+    list.sort((a, b) => a.name.localeCompare(b.name));
+  }
+  $("grid").replaceChildren();
+  $("trendingGrid").replaceChildren();
+  list.forEach(t => $("grid").appendChild(makeCard(t)));
+  list.slice(0, 4).forEach(t => $("trendingGrid").appendChild(makeCard(t)));
+  $("empty").hidden = list.length > 0;
+}
+
+function fetchJSONP(url) {
+  return new Promise((resolve, reject) => {
+    const cb = "itunesCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const script = document.createElement("script");
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error("Timeout"));
+    }, 9000);
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cb];
+      script.remove();
+    }
+    window[cb] = data => {
+      cleanup();
+      resolve(data);
+    };
+    script.onerror = () => {
+      cleanup();
+      reject(new Error("Script error"));
+    };
+    script.src = url + "&callback=" + cb;
+    document.body.appendChild(script);
+  });
+}
+
+async function loadSongs(query, category) {
+  const thisRequest = ++requestNumber;
+  $("status").textContent = "Searching music...";
+  const apiUrl = API_BASE + encodeURIComponent(query);
+
+  try {
+    let data;
+    try {
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      data = await res.json();
+    } catch (_) {
+      data = await fetchJSONP(apiUrl);
+    }
+    if (thisRequest !== requestNumber) return;
+
+    tracks = (data.results || [])
+      .filter(x => x.trackName && x.previewUrl)
+      .map(x => ({
+        name: x.trackName,
+        artist: x.artistName || "Unknown Artist",
+        artwork: (x.artworkUrl100 || "").replace("100x100", "400x400"),
+        previewUrl: x.previewUrl.replace(/^http:/, "https:"),
+        cat: category,
+        local: false
+      }));
+
+    render();
+    $("status").textContent = tracks.length ? tracks.length + " songs ready." : "No songs found.";
+  } catch (_) {
+    if (thisRequest !== requestNumber) return;
+    tracks = [];
+    render();
+    $("status").textContent = "Network slow ya blocked hai. Wi-Fi check karein ya My Music se MP3 chalayein.";
+  }
+}
+
+document.querySelectorAll(".chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    loadSongs(btn.dataset.q, btn.dataset.cat);
+  });
+});
+
+function searchSongs() {
+  const query = $("search").value.trim();
+  loadSongs(query || "top hits india", "Search");
+}
+
+$("searchBtn").addEventListener("click", searchSongs);
+$("search").addEventListener("keydown", e => {
+  if (e.key === "Enter") searchSongs();
+});
+$("sort").addEventListener("change", render);
+
+$("audioFile").addEventListener("change", e => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  const start = localTracks.length;
+  files.forEach(file => {
+    const item = {
+      name: file.name,
+      artist: "Phone Storage",
+      previewUrl: URL.createObjectURL(file),
+      cat: "MP3",
+      local: true
+    };
+    localTracks.push(item);
+    $("localGrid").appendChild(makeCard(item));
+  });
+  playTrack(localTracks[start]);
+});
+
+$("year").textContent = new Date().getFullYear();
+updateAuthUI();
+loadSongs("top hits india", "All");
+</script>
+</body>
+</html>
